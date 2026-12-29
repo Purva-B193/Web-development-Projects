@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Personal portfolio of Purva, a Computer Science and Engineering student interested in software development and AI/ML."
+    >
+    <title>Purva | Personal Portfolio</title>
+
+    <style>
+        :root {
+            --teal: #159b8d;
+            --teal-dark: #087f75;
+            --ink: #34433f;
+            --muted: #66736e;
+            --cream: #fffaf3;
+            --pink: #f3c4c0;
+            --card: #ffffff;
+            --shadow: 0 12px 35px rgba(48, 76, 67, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--cream);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.7;
+        }
+
+        h1,
+        h2,
+        h3,
+        nav,
+        .button,
+        .eyebrow {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* Navigation bar */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 15px max(6vw, 22px);
+            background: rgba(255, 250, 243, 0.94);
+            border-bottom: 1px solid rgba(21, 155, 141, 0.12);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand {
+            color: var(--teal-dark);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 23px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font: 600 0.88rem Arial, sans-serif;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        /* Hero section */
+        .hero {
+            position: relative;
+            display: grid;
+            min-height: 650px;
+            place-items: center;
+            overflow: hidden;
+            padding: 70px 22px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            margin-top: -35px;
+        }
+
+        .script {
+            margin: 0;
+            color: var(--teal-dark);
+            font-family: "Brush Script MT", "Segoe Script", cursive;
+            font-size: clamp(3.5rem, 9vw, 6.8rem);
+            font-weight: 500;
+            line-height: 1.15;
+        }
+
+        .hero-subtitle {
+            margin: 15px 0 8px;
+            font: 400 clamp(1.25rem, 3vw, 2rem) Arial, sans-serif;
+        }
+
+        .hero-subtitle span {
+            color: var(--teal-dark);
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        .hero-note {
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            border: 2px solid var(--teal);
+            border-radius: 8px;
+            background: var(--teal);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            border-color: var(--teal-dark);
+            background: var(--teal-dark);
+        }
+
+        .button.outline {
+            background: transparent;
+            color: var(--teal-dark);
+        }
+
+        .button.outline:hover {
+            background: var(--teal);
+            color: #ffffff;
+        }
+
+        /* Decorative clouds */
+        .cloud {
+            position: absolute;
+            width: 100px;
+            height: 35px;
+            border-radius: 40px;
+            background: var(--pink);
+            opacity: 0.9;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            position: absolute;
+            border-radius: 50%;
+            background: inherit;
+            content: "";
+        }
+
+        .cloud::before {
+            top: -20px;
+            left: 18px;
+            width: 45px;
+            height: 45px;
+        }
+
+        .cloud::after {
+            top: -12px;
+            right: 12px;
+            width: 35px;
+            height: 35px;
+        }
+
+        .cloud-one {
+            top: 15%;
+            right: 13%;
+        }
+
+        .cloud-two {
+            top: 49%;
+            left: 12%;
+            transform: scale(0.8);
+        }
+
+        .mountain {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: min(680px, 90vw);
+            height: auto;
+            transform: translateX(-50%);
+        }
+
+        /* Shared section styles */
+        section {
+            padding: 85px max(7vw, 22px);
+        }
+
+        .section-title {
+            margin: 0 0 12px;
+            color: var(--teal);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .section-lead {
+            max-width: 650px;
+            margin: 0 auto 45px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        /* About section */
+        .about-wrap {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .avatar {
+            display: grid;
+            width: 130px;
+            height: 130px;
+            place-items: center;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #8acfc2, #188f83);
+            box-shadow: 0 8px 25px rgba(21, 155, 141, 0.18);
+            color: #ffffff;
+            font: 700 2.5rem Arial, sans-serif;
+        }
+
+        .about-wrap h3 {
+            margin: 8px 0;
+            color: var(--teal-dark);
+            font-size: 1.8rem;
+            font-weight: 500;
+        }
+
+        .about-wrap p {
+            max-width: 720px;
+            margin: 12px auto;
+        }
+
+        /* Cards and grids */
+        .grid {
+            display: grid;
+            max-width: 1050px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin: 0 auto;
+        }
+
+        .card {
+            padding: 27px;
+            border: 1px solid rgba(21, 155, 141, 0.08);
+            border-radius: 16px;
+            background: var(--card);
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            color: var(--teal-dark);
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            margin: 7px 0;
+            color: var(--muted);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .chip {
+            padding: 7px 12px;
+            border-radius: 30px;
+            background: #e5f4ef;
+            color: #147d72;
+            font: 600 0.84rem Arial, sans-serif;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-icon {
+            margin-bottom: 8px;
+            font-size: 2rem;
+        }
+
+        .eyebrow {
+            color: var(--teal);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        /* Education section */
+        .education {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .education .card {
+            margin-bottom: 18px;
+        }
+
+        /* Contact section */
+        .contact {
+            padding-bottom: 95px;
+            text-align: center;
+        }
+
+        .contact h3 {
+            color: var(--teal-dark);
+            font-weight: 500;
+        }
+
+        .contact p {
+            max-width: 600px;
+            margin: 12px auto 25px;
+            color: var(--muted);
+        }
+
+        .hint {
+            color: #77817d;
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 28px 20px;
+            background: var(--teal);
+            color: #ffffff;
+            text-align: center;
+        }
+
+        footer a {
+            margin: 0 12px;
+            color: #ffffff;
+            font: 600 0.9rem Arial, sans-serif;
+            text-decoration: none;
+        }
+
+        footer small {
+            display: block;
+            margin-top: 15px;
+            opacity: 0.85;
+        }
+
+        /* Responsive layout for phones and tablets */
+        @media (max-width: 700px) {
+            .nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .hero {
+                min-height: 590px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding-top: 65px;
+                padding-bottom: 65px;
+            }
+
+            .cloud-one {
+                right: 7%;
+            }
+
+            .cloud-two {
+                left: 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <a class="brand" href="#home">MY PORTFOLIO</a>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Home / Hero section -->
+    <header class="hero" id="home">
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+
+        <div class="hero-content">
+            <h1 class="script">Hello, I'm Purva.</h1>
+            <p class="hero-subtitle">
+                a <span>computer science</span> student.
+            </p>
+            <p class="hero-note">
+                Learning, building and exploring the world of technology.
+            </p>
+
+            <div class="hero-actions">
+                <a class="button" href="#projects">View My Projects</a>
+                <a class="button outline" href="#contact">Get In Touch</a>
+            </div>
+        </div>
+
+        <!-- Decorative mountain illustration -->
+        <svg
+            class="mountain"
+            viewBox="0 0 700 300"
+            role="img"
+            aria-label="Decorative layered mountain illustration"
+        >
+            <path
+                d="M15 275 L120 175 175 198 250 90 290 140 345 48 405 125 450 105 520 185 570 165 685 275Z"
+                fill="#d9d5dc"
+            />
+            <path
+                d="M35 275 L130 165 190 205 260 100 305 165 350 70 405 145 450 120 520 195 570 180 675 275Z"
+                fill="#64777a"
+            />
+            <path
+                d="M45 275 L130 185 190 215 260 125 305 180 350 95 405 160 450 140 520 210 570 195 665 275Z"
+                fill="#8d321c"
+            />
+            <path
+                d="M45 275 L130 205 190 230 260 155 305 195 350 130 405 185 450 165 520 225 570 210 665 275Z"
+                fill="#5c1e17"
+            />
+            <path
+                d="M15 275 Q120 245 190 260 T350 255 T520 255 T685 275 L685 290 L15 290Z"
+                fill="#158d39"
+            />
+            <path
+                d="M15 275 Q120 255 190 270 T350 265 T520 265 T685 275 L685 290 L15 290Z"
+                fill="#75bd35"
+            />
+            <path
+                d="M15 290 L685 290 L675 300 L25 300Z"
+                fill="#6a321f"
+            />
+        </svg>
+    </header>
+
+    <main>
+        <!-- About section -->
+        <section id="about">
+            <div class="about-wrap">
+                <div class="avatar" aria-label="Purva's initials">PB</div>
+
+                <h2 class="section-title">Hello.</h2>
+                <h3>I'm a Computer Science &amp; Engineering student.</h3>
+
+                <p>
+                    I am pursuing B.Tech in Computer Science and Engineering at
+                    MIT World Peace University. I enjoy learning programming,
+                    strengthening my problem-solving skills and exploring how
+                    data and technology can be used to solve real-world problems.
+                    I am also ineterested in web development ,ai and ml.
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills section -->
+        <section id="skills">
+            <h2 class="section-title">My Skills</h2>
+            <p class="section-lead">
+                Technologies and concepts I have been learning and applying.
+            </p>
+
+            <div class="grid">
+                <article class="card">
+                    <h3>Programming</h3>
+                    <p>
+                        Working with programming fundamentals and
+                        problem-solving.
+                    </p>
+                    <div class="skill-list">
+                        <span class="chip">C</span>
+                        <span class="chip">Java</span>
+                        <span class="chip">Python</span>
+                        <span class="chip">SQL</span>
+                        <span class="chip">HTML</span>
+                        <span class="chip">CSS</span>
+                        <span class="chip">Javascript</span>
+
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3>Computer Science</h3>
+                    <p>
+                        Building a foundation in core computer science concepts.
+                    </p>
+                    <div class="skill-list">
+                        <span class="chip">Data Structures</span>
+                        <span class="chip">DBMS</span>
+                        <span class="chip">OOPS</span>
+                        <span class="chip">Computer Networks</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3>Data &amp; Visualization</h3>
+                    <p>
+                        Exploring datasets, preparing data and communicating
+                        patterns visually.
+                    </p>
+                    <div class="skill-list">
+                        <span class="chip">NumPy</span>
+                        <span class="chip">Pandas</span>
+                        <span class="chip">Matplotlib</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3>AI &amp; Machine Learning</h3>
+                    <p>
+                        Developing my knowledge through structured learning
+                        and project work.
+                    </p>
+                    <div class="skill-list">
+                        <span class="chip">Machine Learning</span>
+                        <span class="chip">Artificial Intelligence</span>
+                        <span class="chip">PyTorch</span>
+                        <span class="chip">Data Analysis</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Projects section -->
+        <section id="projects">
+            <h2 class="section-title">My Projects</h2>
+            <p class="section-lead">
+                A selection of my academic, creative and technical projects.
+            </p>
+
+            <div class="grid">
+                <article class="card project-card">
+                    <div class="project-icon" aria-hidden="true">📊</div>
+                    <span class="eyebrow">Data Analysis</span>
+                    <h3>COVID-19 Comparative Data Analysis</h3>
+                    <p>
+                        Analysed COVID-19 data across different countries and
+                        years, using visual comparisons to explore patterns
+                        and trends in the dataset.
+                    </p>
+                    <div class="skill-list">
+                        <span class="chip">Python</span>
+                        <span class="chip">PyTorch</span>
+                        <span class="chip">Matplotlib</span>
+                    </div>
+                </article>
+
+                <article class="card project-card">
+                    <div class="project-icon" aria-hidden="true">🎨</div>
+                    <span class="eyebrow">Creative / HTML Project</span>
+                    <h3>Never Give Up Poster</h3>
+                    <p>
+                        Created a motivational poster around the theme
+                        “Never Give Up”. The project presents a positive
+                        message through a clear visual layout and design.
+                    </p>
+                    <div class="skill-list">
+                        <span class="chip">HTML</span>
+                        <span class="chip">CSS</span>
+                        <span class="chip">Visual Design</span>
+                    </div>
+                </article>
+
+                <article class="card project-card">
+                    <div class="project-icon" aria-hidden="true">📡</div>
+                    <span class="eyebrow">SIH Project</span>
+                    <h3>Sensor-Based Project</h3>
+                    <p>
+                        Worked on a sensor-based project associated with
+                        Smart India Hackathon (SIH). The project involves
+                        using sensor input as part of a technical solution.
+                        We calculated the track using sensor details and technology.
+        
+                    </p>
+                    <div class="skill-list">
+                        <span class="chip">Sensors</span>
+                        <span class="chip">Hardware / IoT</span>
+                        <span class="chip">Pytorch</span>
+                    </div>
+                </article>
+
+                <article class="card project-card">
+                    <div class="project-icon" aria-hidden="true">💡</div>
+                    <span class="eyebrow">Learning &amp; Development</span>
+                    <h3>More Projects Coming Soon</h3>
+                    <p>
+                        I am currently exploring artificial intelligence and machine learning,
+                        programming and web development. This section will
+                        grow as I complete and publish more projects.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Education section -->
+        <section id="education">
+            <h2 class="section-title">Education</h2>
+            <p class="section-lead">My academic journey so far.</p>
+
+            <div class="education">
+                <article class="card">
+                    <h3>Podar International School</h3>
+                    <p><strong>An ICSE school</strong></p>
+                    <p>10th Percentage: <strong>97%</strong></p>
+                </article>
+                <article class="card">
+                    <h3>City Pride School</h3>
+                    <p><strong>My Junior college</strong></p>
+                    <p>12th Percentage: <strong>90%</strong></p>
+                </article>
+                <article class="card">
+                    <h3>MIT World Peace University, Pune</h3>
+                    <p><strong>B.Tech — Computer Science and Engineering</strong></p>
+                    <p>First-year CGPA: <strong>9.57</strong></p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Contact section -->
+        <section class="contact" id="contact">
+            <h2 class="section-title">Get In Touch</h2>
+            <h3>Let's connect and create something meaningful.</h3>
+            <p>Here is my mail:</p>
+            <span class="chip">purva.bodade2020@gmail.com</span>
+            </section>
+
+            
